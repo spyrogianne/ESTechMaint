@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ESTechMaint | Industrial Maintenance</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet map styles -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <header class="top-header">
+        <div>
+            <h1>ESTechMaint</h1>
+            <p>Industrial Maintenance Services</p>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HOME SCREEN -->
+        <section id="home" class="screen active">
+            <div class="welcome-card">
+                <span class="eyebrow">INDUSTRIAL SOLUTIONS</span>
+                <h2>Welcome!</h2>
+                <p>
+                    Your partner in industrial equipment maintenance.
+                    We help keep your equipment reliable and efficient.
+                </p>
+                <span class="tagline">
+                    RELIABLE · PROFESSIONAL · EFFICIENT
+                </span>
+            </div>
+
+            <div class="home-actions">
+                <button class="primary-button"
+                    onclick="showScreen('services')">
+                    Explore Services
+                </button>
+
+                <button class="primary-button"
+                    onclick="showScreen('support')">
+                    Request Support
+                </button>
+
+                <button class="secondary-button"
+                    onclick="showScreen('map')">
+                    Find Service Points
+                </button>
+            </div>
+
+            <div class="info-note">
+                <h3>Maintenance you can rely on</h3>
+                <p>
+                    Discover our services, contact our support team
+                    and locate our service points.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- SERVICES SCREEN -->
+        <section id="services" class="screen">
+
+            <div class="section-heading">
+                <span class="eyebrow">WHAT WE OFFER</span>
+                <h2>Our Services</h2>
+                <p>
+                    Professional solutions for your industrial equipment.
+                </p>
+            </div>
+
+            <article class="service-card">
+                <div class="service-icon">01</div>
+                <div>
+                    <h3>Preventive Maintenance</h3>
+                    <p>
+                        Regular inspections and scheduled maintenance
+                        to help prevent equipment problems and improve
+                        operational reliability.
+                    </p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">02</div>
+                <div>
+                    <h3>Repairs</h3>
+                    <p>
+                        Professional repair services to restore
+                        industrial equipment functionality and
+                        reduce downtime.
+                    </p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">03</div>
+                <div>
+                    <h3>Technical Diagnosis</h3>
+                    <p>
+                        Technical inspection and fault identification
+                        to help determine the cause of equipment issues.
+                    </p>
+                </div>
+            </article>
+
+            <button class="primary-button full-button"
+                onclick="showScreen('support')">
+                Request a Service
+            </button>
+
+            <button class="back-button"
+                onclick="showScreen('home')">
+                ← Back to Home
+            </button>
+        </section>
+
+
+        <!-- SUPPORT REQUEST SCREEN -->
+        <section id="support" class="screen">
+
+            <div class="section-heading">
+                <span class="eyebrow">WE ARE HERE TO HELP</span>
+                <h2>Request Support</h2>
+                <p>
+                    Complete the form below to submit a support request.
+                </p>
+            </div>
+
+            <form id="supportForm">
+
+                <label for="equipment">Equipment Type</label>
+                <select id="equipment" name="equipment" required>
+                    <option value="">Select equipment type</option>
+                    <option value="Industrial Motor">Industrial Motor</option>
+                    <option value="Production Machine">Production Machine</option>
+                    <option value="Pump">Pump</option>
+                    <option value="Conveyor System">Conveyor System</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="problem">Problem Description</label>
+                <textarea
+                    id="problem"
+                    name="problem"
+                    rows="4"
+                    placeholder="Describe the problem..."
+                    required
+                    minlength="10"
+                ></textarea>
+
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority" required>
+                    <option value="">Select priority</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+                <label for="contactName">Contact Name</label>
+                <input
+                    type="text"
+                    id="contactName"
+                    name="contactName"
+                    placeholder="Your full name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    required
+                >
+
+                <button type="submit" class="primary-button full-button">
+                    Submit Request
+                </button>
+
+            </form>
+
+            <div id="formMessage" class="form-message" role="status"></div>
+
+            <button class="back-button"
+                onclick="showScreen('home')">
+                ← Back to Home
+            </button>
+        </section>
+
+
+        <!-- INTERACTIVE MAP SCREEN -->
+        <section id="map" class="screen">
+
+            <div class="section-heading">
+                <span class="eyebrow">FIND US</span>
+                <h2>Service Points</h2>
+                <p>
+                    Select a marker to view service point information.
+                </p>
+            </div>
+
+            <div id="serviceMap"></div>
+
+            <div class="map-location-card">
+                <h3>Service Point 01</h3>
+                <p>Athens Service Center</p>
+                <button class="small-button"
+                    onclick="requestFromMap('Athens Service Center')">
+                    Request Support
+                </button>
+            </div>
+
+            <div class="map-location-card">
+                <h3>Service Point 02</h3>
+                <p>Piraeus Service Center</p>
+                <button class="small-button"
+                    onclick="requestFromMap('Piraeus Service Center')">
+                    Request Support
+                </button>
+            </div>
+
+            <button class="back-button"
+                onclick="showScreen('home')">
+                ← Back to Home
+            </button>
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 ESTechMaint</p>
+        <p>Industrial Maintenance Services</p>
+    </footer>
+
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
