@@ -18,6 +18,17 @@ function showScreen(screenId) {
         window.scrollTo(0, 0);
     }
 
+    // Highlight the current section in the bottom bar
+    document.querySelectorAll(".nav-item").forEach(function(item) {
+        if (item.dataset.screen === screenId) {
+            item.classList.add("active");
+            item.setAttribute("aria-current", "page");
+        } else {
+            item.classList.remove("active");
+            item.removeAttribute("aria-current");
+        }
+    });
+
     if (screenId === "map") {
         initializeMap();
 
@@ -59,6 +70,7 @@ supportForm.addEventListener("submit", function(event) {
         priority + ".";
 
     formMessage.classList.add("visible");
+    formMessage.scrollIntoView({ behavior: "smooth", block: "center" });
 
     supportForm.reset();
 });

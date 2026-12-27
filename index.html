@@ -58,6 +58,19 @@
                 </button>
             </div>
 
+            <!-- Short presentation of the services -->
+            <div class="home-services">
+                <h3>Our services</h3>
+                <ul>
+                    <li><strong>Preventive Maintenance</strong>
+                        Scheduled inspections and maintenance</li>
+                    <li><strong>Repairs</strong>
+                        Restore equipment and reduce downtime</li>
+                    <li><strong>Technical Diagnosis</strong>
+                        Find the cause of equipment faults</li>
+                </ul>
+            </div>
+
             <div class="info-note">
                 <h3>Maintenance you can rely on</h3>
                 <p>
@@ -244,6 +257,31 @@
         <p>© 2026 ESTechMaint</p>
         <p>Industrial Maintenance Services</p>
     </footer>
+
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+        <button type="button" class="nav-item active" aria-current="page" data-screen="home"
+            onclick="showScreen('home')">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+            <span>Home</span>
+        </button>
+        <button type="button" class="nav-item" data-screen="services"
+            onclick="showScreen('services')">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <span>Services</span>
+        </button>
+        <button type="button" class="nav-item" data-screen="support"
+            onclick="showScreen('support')">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>
+            <span>Support</span>
+        </button>
+        <button type="button" class="nav-item" data-screen="map"
+            onclick="showScreen('map')">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>
+            <span>Map</span>
+        </button>
+    </nav>
 
 
     <!-- Leaflet JavaScript -->

@@ -81,8 +81,7 @@ main {
     background-color: #263F50;
     border-radius: 16px;
     padding: 25px 21px;
-    margin-top: 85px;
-    min-height: 205px;
+    margin-top: 0;
 }
 
 .eyebrow {
@@ -116,7 +115,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: 13px;
-    margin-top: 75px;
+    margin-top: 20px;
 }
 
 .primary-button,
@@ -391,11 +390,87 @@ footer p {
         margin-right: auto;
     }
 
-    .welcome-card {
-        margin-top: 45px;
-    }
+}
 
-    .home-actions {
-        margin-top: 45px;
-    }
+
+/* SERVICES SUMMARY ON HOME */
+
+.home-services {
+    margin-top: 18px;
+}
+
+.home-services h3 {
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.home-services ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.home-services li {
+    border-left: 3px solid #27B3A6;
+    padding: 2px 0 2px 12px;
+    margin-bottom: 9px;
+    color: #B9CBD2;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.home-services strong {
+    display: block;
+    color: #F4F7F8;
+    font-size: 14px;
+}
+
+
+/* BOTTOM NAVIGATION BAR */
+
+body {
+    padding-bottom: 72px;
+}
+
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    background-color: #1B3547;
+    border-top: 1px solid #547080;
+}
+
+.nav-item {
+    flex: 1;
+    max-width: 150px;
+    min-height: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: none;
+    background: transparent;
+    color: #B9CBD2;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.nav-item svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-item.active {
+    color: #27B3A6;
+    font-weight: bold;
 }
