@@ -103,7 +103,7 @@ function initializeMap() {
     );
 
     L.tileLayer(
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         {
             attribution:
                 '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -122,8 +122,11 @@ function initializeMap() {
     athensMarker.bindPopup(
         "<strong>Athens Service Center</strong><br>" +
         "Industrial maintenance support.<br>" +
+        "Address: Omonia Square area, Athens<br>" +
+        "Hours: Mon-Fri 08:00-16:00<br>" +
         "<button onclick=\"requestFromMap('Athens Service Center')\">" +
-        "Request Support</button>"
+        "Request Support</button>",
+        { maxWidth: 220 }
     );
 
 
@@ -137,8 +140,11 @@ function initializeMap() {
     piraeusMarker.bindPopup(
         "<strong>Piraeus Service Center</strong><br>" +
         "Technical service and repairs.<br>" +
+        "Address: Near the Municipal Theatre, Piraeus<br>" +
+        "Hours: Mon-Fri 08:00-16:00<br>" +
         "<button onclick=\"requestFromMap('Piraeus Service Center')\">" +
-        "Request Support</button>"
+        "Request Support</button>",
+        { maxWidth: 220 }
     );
 }
 
